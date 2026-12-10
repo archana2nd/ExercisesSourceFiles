@@ -5,11 +5,6 @@ import { Product } from '@spartacus/core';
 import { CurrentProductService } from '@spartacus/storefront';
 import { catchError, distinctUntilChanged, filter, map, of, switchMap, tap, throwError } from 'rxjs';
 
-/*
- * LIVE DEMO: uncomment one step at a time, save, and show the result.
- * Keep the browser console open (F12) for steps 2 to 4.
- * The finished code is in README.md.
- */
 @Component({
   selector: 'app-cart-quantity',
   templateUrl: './cart-quantity.component.html',

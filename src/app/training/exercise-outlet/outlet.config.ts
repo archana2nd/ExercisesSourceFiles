@@ -1,4 +1,5 @@
 import { Provider } from '@angular/core';
+import { provideConfig, RoutingConfig } from '@spartacus/core';
 import { OutletPosition, ProductDetailOutlets, provideOutlet } from '@spartacus/storefront';
 import { CustomPromoBannerComponent } from './custom-promo-banner.component';
 import { FreeDeliveryBadgeComponent } from './free-delivery-badge.component';
@@ -22,5 +23,16 @@ export const exerciseOutlet: Provider[] = [
     id: 'Section1',                       // Target CMS slot or outlet reference
     position: OutletPosition.BEFORE,      // Renders above the existing slot content
     component: CustomPromoBannerComponent,
+  }),
+  // Product URL with the brand, used by the brand links in custom-pdp-category-links.ts
+  provideConfig(<RoutingConfig>{
+    routing: {
+      routes: {
+        product: {
+          paths: ['shop/:brand/:productCode', 'p/:productCode', 'item/:productCode'],
+          paramsMapping: { productCode: 'code', brand: 'manufacturer' },
+        },
+      },
+    },
   }),
 ];

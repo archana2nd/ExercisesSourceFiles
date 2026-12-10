@@ -75,8 +75,6 @@ provideConfig(<RoutingConfig>{
 }),
 ```
 
-In the finished `routing.config.ts` you will also see the path `shop/:brand/:productCode` and a `paramsMapping`. They are added in the Outlets exercise.
-
 ### Step 4: Check the product URL
 
 Open any product page and note its code from the URL, for example `/p/1934793`. Now open `/item/1934793`. The same product page loads.

@@ -2,7 +2,7 @@
 
 **Goal:** Turn on guest checkout and show an estimated delivery date on the delivery method step, the review step and the order confirmation page.
 
-> **Note:** Checkout does not work with the Azure demo backend this project uses. You can write all the code, but the check in Step 6 cannot be run. It was shown live during the training.
+> **Note:** Checkout does not work with the Azure demo backend this project uses. You can write all the code, but the check in Step 6 cannot be run.
 
 ## Files you will work on
 

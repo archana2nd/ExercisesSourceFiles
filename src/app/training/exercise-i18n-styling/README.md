@@ -66,8 +66,6 @@ Open any product page. The button says **"Hurry! Buy now"**.
 
 ### Step 3: Create the JSON files
 
-You only need the `addToCart` part shown below. The files in the finished project are full copies of the Spartacus product texts, with only the button text changed.
-
 Create `src/assets/i18n/en/product.json`:
 
 ```json
@@ -213,8 +211,6 @@ language: ['en', 'de'],
 - Switch the language to Deutsch. The button says **"Jetzt kaufen"**.
 
 Some other texts show as keys, because Spartacus now looks for all texts in `src/assets/i18n`, and not all of them are there. Uncomment the `resources` line and turn `exerciseDynamicTranslation` off again when you are done.
-
-In the finished `translation.config.ts` you will also see `defaultStaticTranslations`. It adds the built-in English texts (`resources: { en: translationsEn }`). You only need it if the `resources` line in `spartacus-configuration.module.ts` is commented out and you want to go back to Steps 1–5. Keep it off for Step 7: Spartacus does not load a text file from `src/assets/i18n` when the same texts are already built in.
 
 ### Step 9: Create the training stylesheet
 

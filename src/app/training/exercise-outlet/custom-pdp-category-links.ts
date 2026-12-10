@@ -56,7 +56,7 @@ import { OutletPosition, OutletRefModule } from '@spartacus/storefront';
         <p>Stock fine</p>
       }
 
-      <!-- Demo 3: link built with paramsMapping (routing.config.ts) -->
+      <!-- Demo 3: link built with paramsMapping (outlet.config.ts) -->
       @if (model?.product; as product) {
         <a [routerLink]="{ cxRoute: 'product', params: product } | cxUrl">
           Link to this {{ product.manufacturer }} product

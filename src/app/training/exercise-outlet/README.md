@@ -13,8 +13,7 @@
 - **Create** `src/app/training/exercise-outlet/custom-pdp-category-links.ts`: the homepage links and product page templates.
 - **Edit** `src/app/app.component.ts`: import the component.
 - **Edit** `src/app/app.component.html`: show the component.
-- **Edit** `src/app/training/exercise-routing-config/routing.config.ts`: add the product URL with the brand.
-- **Create** `src/app/training/exercise-outlet/outlet.config.ts`: the outlets.
+- **Create** `src/app/training/exercise-outlet/outlet.config.ts`: the outlets and the product URL with the brand.
 - **Edit** `src/app/training/custom-config.ts`: turn the exercise on.
 
 ## Steps
@@ -233,7 +232,7 @@ import { OutletPosition, OutletRefModule } from '@spartacus/storefront';
         <p>Stock fine</p>
       }
 
-      <!-- Demo 3: link built with paramsMapping (routing.config.ts) -->
+      <!-- Demo 3: link built with paramsMapping (outlet.config.ts) -->
       @if (model?.product; as product) {
         <a [routerLink]="{ cxRoute: 'product', params: product } | cxUrl">
           Link to this {{ product.manufacturer }} product
@@ -262,23 +261,13 @@ Open `src/app/app.component.html` and add the tag above the storefront:
 <cx-storefront></cx-storefront>
 ```
 
-### Step 6: Add the product URL with the brand
-
-Open `src/app/training/exercise-routing-config/routing.config.ts` and change the product route:
-
-```ts
-product: {
-  paths: ['shop/:brand/:productCode', 'p/:productCode', 'item/:productCode'],
-  paramsMapping: { productCode: 'code', brand: 'manufacturer' },
-},
-```
-
-### Step 7: Register the outlets
+### Step 6: Register the outlets and the product URL with the brand
 
 Create `src/app/training/exercise-outlet/outlet.config.ts`:
 
 ```ts
 import { Provider } from '@angular/core';
+import { provideConfig, RoutingConfig } from '@spartacus/core';
 import { OutletPosition, ProductDetailOutlets, provideOutlet } from '@spartacus/storefront';
 import { CustomPromoBannerComponent } from './custom-promo-banner.component';
 import { FreeDeliveryBadgeComponent } from './free-delivery-badge.component';
@@ -303,27 +292,46 @@ export const exerciseOutlet: Provider[] = [
     position: OutletPosition.BEFORE,      // Renders above the existing slot content
     component: CustomPromoBannerComponent,
   }),
+  // Product URL with the brand, used by the brand links in custom-pdp-category-links.ts
+  provideConfig(<RoutingConfig>{
+    routing: {
+      routes: {
+        product: {
+          paths: ['shop/:brand/:productCode', 'p/:productCode', 'item/:productCode'],
+          paramsMapping: { productCode: 'code', brand: 'manufacturer' },
+        },
+      },
+    },
+  }),
 ];
 ```
+
+About the product URL with the brand:
+
+- `paramsMapping`: `brand` takes its value from `manufacturer`, and `productCode` takes its value from `code`.
+- When Spartacus builds a product link, it uses the **first path it can fill** with the link's params.
+  - Params with `code` and `manufacturer`: `shop/:brand/:productCode` is used, for example `/shop/HP/300938`.
+  - Params with only `code`: Spartacus skips the first path and uses `p/:productCode`, for example `/p/300938`.
+- Keep `shop/:brand/:productCode` first. If `p/:productCode` were first, every link would be `/p/...`, because every product has a `code`.
+- Links in product lists and carousels use `/p/...`, because their product data has no `manufacturer`.
+- Typing any of the three URLs in the browser opens the same product page.
 
 Open `src/app/training/custom-config.ts`. Add the imports:
 
 ```ts
 import { Provider } from '@angular/core';
 import { exerciseOutlet } from './exercise-outlet/outlet.config';
-import { exerciseRouting } from './exercise-routing-config/routing.config';
 ```
 
 Turn it on in `customConfigProviders`:
 
 ```ts
 export const customConfigProviders: Provider[] = [
-  ...exerciseRouting,
   ...exerciseOutlet,
 ];
 ```
 
-### Step 8: Check your result
+### Step 7: Check your result
 
 - The homepage shows an aquamarine **"Free shipping on orders over €50!"** banner above the first section and three link buttons below it.
 - **"Camera (code only)"** opens `/p/300938`, and **"Camera (code + brand)"** opens `/shop/HP/300938`.
@@ -334,9 +342,9 @@ export const customConfigProviders: Provider[] = [
 - `/p/300938` shows **"2-year warranty included"** before the price, and **"Stock fine"** and **"30-day return policy"** after it.
 - Clicking **"Link to this HP product"** on that page changes the URL to `/shop/HP/300938`.
 
-### Step 9: Change the URL in the configuration
+### Step 8: Change the URL in the configuration
 
-Open `src/app/training/exercise-routing-config/routing.config.ts` and change `'p/:productCode'` to `'camera/:productCode'`:
+Open `src/app/training/exercise-outlet/outlet.config.ts` and change `'p/:productCode'` to `'camera/:productCode'`:
 
 ```ts
 paths: ['shop/:brand/:productCode', 'camera/:productCode', 'item/:productCode'],

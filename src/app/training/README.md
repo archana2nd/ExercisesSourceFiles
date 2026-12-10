@@ -47,14 +47,6 @@ Training styles live in [`src/assets/training-styles/`](../../assets/training-st
 | 16 | [Extending components](exercise-extending/README.md) | Extending `ProductIntroComponent` and `AddToCartComponent` (override `addToCart()` with a check before `super`), `GlobalMessageService`, `CmsConfig` mapping, `layoutSlots` |
 | 17 | [Checkout](exercise-checkout/README.md) (code only: checkout does not work on the Azure backend) | Guest checkout (`CheckoutConfig`), `CheckoutDeliveryModesFacade`, `OrderFacade`, `provideOutlet` on checkout and order confirmation components |
 
-### Not implemented yet
-
-This lesson is not in this sandbox yet:
-
-| Lesson | Provider group | Missing pieces |
-|---|---|---|
-| 11 Debugging & testing | `exerciseDebugging` | `StockInfoComponent` (uses `@ngrx/store-devtools`, already in `package.json`) |
-
 ## Running the sandbox
 
 ```bash

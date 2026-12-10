@@ -56,4 +56,3 @@ npm start
 
 The storefront calls the demo backend directly: `OccConfig.backend.occ.baseUrl` in [`spartacus-configuration.module.ts`](../spartacus/spartacus-configuration.module.ts) is `https://composable-storefront-demo.eastus.cloudapp.azure.com:8443`.
 
-Keep this setting. The commented-out `http://localhost:4200` line and `proxy.conf.json` were used by the trainer during the training and are not needed.

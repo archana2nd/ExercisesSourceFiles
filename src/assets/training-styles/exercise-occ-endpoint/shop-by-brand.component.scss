@@ -1,0 +1,27 @@
+.shop-by-brand {
+  margin: 2rem 0;
+  text-align: center;
+
+  ul {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    border: 1px solid var(--cx-color-light);
+    border-radius: 2rem;
+    color: var(--cx-color-text);
+    text-decoration: none;
+
+    &:hover {
+      border-color: var(--cx-color-primary);
+      color: var(--cx-color-primary);
+    }
+  }
+}

@@ -1,0 +1,29 @@
+.random-products {
+  margin: 2rem auto;
+  max-width: 1140px;
+  padding: 0 1rem;
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  border: 1px solid var(--cx-color-light);
+  border-radius: 0.5rem;
+}
+.product-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+.name {
+  font-weight: 600;
+}

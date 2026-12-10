@@ -1,0 +1,18 @@
+// exercise: new primary color, used by buttons, links and the logo everywhere
+:root {
+  --cx-color-primary: #6f2da8;
+}
+
+// exercise:: product cards on the product list (list view and grid view).
+  cx-product-list .cx-product-search-list,
+  cx-product-list cx-product-grid-item {
+    margin-bottom: 1rem;
+    padding: 1rem;
+    border: 1px solid var(--cx-color-medium);
+    border-radius: 0.75rem;
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+    }
+  }

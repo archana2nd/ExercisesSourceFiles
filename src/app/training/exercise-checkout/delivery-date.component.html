@@ -1,0 +1,3 @@
+@if (date$ | async; as date) {
+  <p class="delivery-date">Estimated delivery: {{ date | date: 'EEEE, MMMM d' }}</p>
+}

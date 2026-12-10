@@ -1,0 +1,24 @@
+// Hide the default global message rendered by cx-storefront
+cx-storefront cx-global-message {
+  display: none;
+}
+
+app-custom-global-message {
+  // Same as Spartacus cx-global-message: stays visible at the top while scrolling
+  position: sticky;
+  display: block;
+  top: 0;
+  z-index: 2;
+
+  .msg-body {
+    flex: 1;
+  }
+
+  .msg-line-2 {
+    margin-top: 6px;
+    padding: 6px 8px;
+    border: 1px solid currentColor;
+    border-radius: 4px;
+    font-size: 0.9em;
+  }
+}

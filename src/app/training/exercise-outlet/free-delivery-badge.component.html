@@ -1,0 +1,5 @@
+@if (missing() === 0) {
+  <span class="free-delivery-badge">Free delivery</span>
+} @else if (missing()) {
+  <small>{{ missing()!.toFixed(2) }} {{ price()?.currencyIso }} away from free delivery</small>
+}

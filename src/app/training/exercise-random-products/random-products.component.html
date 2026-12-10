@@ -1,0 +1,21 @@
+<section class="random-products">
+  <h2>Discover random products</h2>
+  <button class="btn btn-primary" type="button" (click)="find()" [disabled]="loading()">Find</button>
+
+  @if (loading()) {
+    <cx-spinner />
+  } @else {
+    <div class="cards">
+      @for (product of products(); track product.code) {
+        <div class="product-card">
+          <a class="product-link" [routerLink]="{ cxRoute: 'product', params: product } | cxUrl">
+            <cx-media [container]="product.images?.['PRIMARY']" format="product" />
+            <span class="name">{{ product.name }}</span>
+          </a>
+          <span class="price">{{ product.price?.formattedValue }}</span>
+          <button class="btn btn-secondary" type="button" (click)="addToCart(product)">Add to cart</button>
+        </div>
+      }
+    </div>
+  }
+</section>

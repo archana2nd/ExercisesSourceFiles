@@ -1,0 +1,25 @@
+@if (productCode) {
+  <form [formGroup]="addToCartForm" (submit)="addToCart()">
+    <div class="quantity">
+      <label>{{ 'addToCart.quantityFull' | cxTranslate }}</label>
+      <div class="cx-counter-stock">
+        @if (hasStock) {
+          <cx-item-counter [max]="maxQuantity" [control]="quantityControl" />
+        }
+        <span class="info">
+          {{ hasStock ? ('addToCart.inStock' | cxTranslate) : ('addToCart.outOfStock' | cxTranslate) }}
+        </span>
+      </div>
+    </div>
+    @if (hasStock) {
+      <button
+        #addToCartDialogTriggerEl
+        class="btn btn-primary btn-block"
+        type="submit"
+        [disabled]="quantity <= 0 || quantity > maxQuantity"
+      >
+        {{ 'addToCart.addToCart' | cxTranslate }}
+      </button>
+    }
+  </form>
+}

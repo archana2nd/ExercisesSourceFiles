@@ -1,0 +1,7 @@
+@if (product(); as prod) {
+  <div class="border p-3 my-3">
+    <p><strong>Product:</strong> {{ prod.name }}</p>
+    <p><strong>Different products in cart:</strong> {{ cartCount() }}</p>
+    <button type="button" class="btn btn-secondary" (click)="showMessage()">Show message</button>
+  </div>
+}

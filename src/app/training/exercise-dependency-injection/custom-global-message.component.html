@@ -1,0 +1,38 @@
+@if (messages$ | async; as messages) {
+  <ng-template #msgTpl let-msg let-i="i" let-type="type" let-css="css" let-icon="icon">
+    <div class="alert {{ css }}">
+      <span class="alert-icon"><cx-icon [type]="icon"></cx-icon></span>
+
+      <div class="msg-body">
+        @for (line of lines(msg | cxTranslate); track $index) {
+          <div [class.msg-line-2]="$index === 1">{{ line }}</div>
+        }
+      </div>
+
+      <button class="close" title="{{ 'common.close' | cxTranslate }}" (click)="clear(type, i)">
+        <cx-icon [type]="iconTypes.CLOSE"></cx-icon>
+      </button>
+    </div>
+  </ng-template>
+
+  @for (m of messages[messageType.MSG_TYPE_CONFIRMATION]; track $index) {
+    <ng-container
+      *ngTemplateOutlet="msgTpl; context: { $implicit: m, i: $index, type: messageType.MSG_TYPE_CONFIRMATION, css: 'alert-success', icon: iconTypes.SUCCESS }"
+    />
+  }
+  @for (m of messages[messageType.MSG_TYPE_INFO]; track $index) {
+    <ng-container
+      *ngTemplateOutlet="msgTpl; context: { $implicit: m, i: $index, type: messageType.MSG_TYPE_INFO, css: 'alert-info', icon: iconTypes.INFO }"
+    />
+  }
+  @for (m of messages[messageType.MSG_TYPE_WARNING]; track $index) {
+    <ng-container
+      *ngTemplateOutlet="msgTpl; context: { $implicit: m, i: $index, type: messageType.MSG_TYPE_WARNING, css: 'alert-warning', icon: iconTypes.WARNING }"
+    />
+  }
+  @for (m of messages[messageType.MSG_TYPE_ERROR]; track $index) {
+    <ng-container
+      *ngTemplateOutlet="msgTpl; context: { $implicit: m, i: $index, type: messageType.MSG_TYPE_ERROR, css: 'alert-danger', icon: iconTypes.ERROR }"
+    />
+  }
+}

@@ -1,0 +1,8 @@
+@if ((context$ | async)?.product; as product) {
+  @if (product.sapUnit?.name) {
+    <div class="sold-per">Sold per: {{ product.sapUnit?.name }}</div>
+  }
+  @if (product.isLowStock) {
+    <div class="low-stock">Only a few left!</div>
+  }
+}

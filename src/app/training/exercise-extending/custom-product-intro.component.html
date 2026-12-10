@@ -1,0 +1,15 @@
+@if (product$ | async; as product) {
+  @if ((product.averageRating ?? 0) >= bestsellerRating) {
+    <span class="bestseller">Bestseller</span>
+  }
+  @if (product.averageRating) {
+    <div class="rating">
+      <cx-star-rating [rating]="product.averageRating" />
+      <div class="count">({{ product.numberOfReviews }})</div>
+      <button class="btn btn-tertiary" type="button" (click)="showReviews()">
+        {{ 'productSummary.showReviews' | cxTranslate }}
+      </button>
+    </div>
+  }
+  <div class="code">{{ 'productSummary.id' | cxTranslate }} {{ product.code }}</div>
+}

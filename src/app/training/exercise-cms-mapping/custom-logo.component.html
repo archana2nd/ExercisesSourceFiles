@@ -1,0 +1,18 @@
+<!-- @if ((data$ | async)?.uid === 'SiteLogoComponent') {
+  <a class="training-logo" [routerLink]="{ cxRoute: 'home' } | cxUrl">Training Store</a>
+} @else {
+  <cx-banner />
+} -->
+
+@if (data()?.uid === 'SiteLogoComponent') {
+  <a class="training-logo" [routerLink]="{ cxRoute: 'home' } | cxUrl">Training Store</a>
+} @else {
+  <cx-banner />
+}
+
+<!-- routing example -->
+<p>
+  <button (click)="goToTrainingHelp()" >
+    click here 
+  </button>
+</p>

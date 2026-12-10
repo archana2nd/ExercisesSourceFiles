@@ -1,0 +1,14 @@
+@if (brands().length) {
+  <section class="shop-by-brand">
+    <h3>Shop by brand</h3>
+    <ul>
+      @for (brand of brands(); track brand.id) {
+        <li>
+          <a [routerLink]="{ cxRoute: 'brand', params: { brandName: brand.name, brandCode: brand.id } } | cxUrl">
+            {{ brand.name }}
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+}
